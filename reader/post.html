@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post | Margin Notes</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/post.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-title" href="index.html">Margin Notes</a>
+      <p class="tagline">Short essays on code, tools and learning.</p>
+    </header>
+    <main>
+      <p class="back"><a href="index.html">&larr; All posts</a></p>
+      <p class="status" id="status" role="status">Loading the post...</p>
+
+      <article class="post" id="post" hidden>
+        <h1 id="post-title"></h1>
+        <p class="meta" id="post-meta"></p>
+        <div class="post-body" id="post-body"></div>
+      </article>
+
+      <section class="comments" id="comments-section" aria-labelledby="comments-heading" hidden>
+        <h2 id="comments-heading">Comments</h2>
+        <ol class="comment-list" id="comments"></ol>
+        <p class="empty" id="no-comments" hidden>No comments yet. Be the first to say something.</p>
+
+        <form class="comment-form" id="comment-form" novalidate>
+          <h3>Leave a comment</h3>
+          <div class="form-errors" id="form-errors" role="alert" hidden></div>
+          <label for="comment-name">Name</label>
+          <input id="comment-name" name="name" maxlength="50" autocomplete="name" required>
+          <label for="comment-body">Comment</label>
+          <textarea id="comment-body" name="body" rows="4" maxlength="1000" required></textarea>
+          <button class="button" type="submit">Post comment</button>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Margin Notes. Comments are welcome on every post.</p>
+    </footer>
+  </body>
+</html>

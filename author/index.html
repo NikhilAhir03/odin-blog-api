@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Writer | Margin Notes</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/dashboard.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-title" href="index.html">Margin Notes <span class="tag">Writer</span></a>
+      <nav class="account" id="account" aria-label="Account" hidden>
+        <span id="signed-in-as"></span>
+        <button class="link-button" id="log-out" type="button">Log out</button>
+      </nav>
+    </header>
+    <main>
+      <p class="notice" id="notice" role="status" hidden></p>
+
+      <section class="card login" id="login-section" hidden>
+        <h1>Log in to write</h1>
+        <form id="login-form" novalidate>
+          <div class="form-errors" id="login-errors" role="alert" hidden></div>
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button" type="submit">Log in</button>
+        </form>
+      </section>
+
+      <section id="dashboard" hidden>
+        <div class="heading-row">
+          <h1>Your posts</h1>
+          <a class="button" href="editor.html">New post</a>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <div class="table-wrap" id="table-wrap" hidden>
+          <table class="post-table">
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Status</th>
+                <th scope="col">Last edited</th>
+                <th scope="col">Comments</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="post-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

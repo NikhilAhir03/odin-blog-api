@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor | Margin Notes</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/editor.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-title" href="index.html">Margin Notes <span class="tag">Writer</span></a>
+    </header>
+    <main>
+      <p class="back"><a href="index.html">&larr; Your posts</a></p>
+      <p class="notice" id="notice" role="status" hidden></p>
+      <p class="status" id="status" role="status">Loading...</p>
+
+      <section id="editor" hidden>
+        <h1 id="editor-heading">New post</h1>
+        <form class="card" id="post-form" novalidate>
+          <div class="form-errors" id="post-errors" role="alert" hidden></div>
+          <label for="title">Title</label>
+          <input id="title" name="title" maxlength="150" required>
+          <label for="body">Post</label>
+          <p class="hint" id="body-hint">Leave a blank line between paragraphs.</p>
+          <textarea id="body" name="body" rows="16" maxlength="20000" aria-describedby="body-hint" required></textarea>
+          <label class="checkbox">
+            <input type="checkbox" id="published" name="published">
+            Published, so readers can see it
+          </label>
+          <div class="button-row">
+            <button class="button" type="submit" id="save-button">Save</button>
+            <a class="button secondary" href="index.html">Back to posts</a>
+            <button class="button danger" type="button" id="delete-button" hidden>Delete post</button>
+          </div>
+          <p class="meta" id="post-meta"></p>
+        </form>
+      </section>
+
+      <section class="comments" id="comments-section" aria-labelledby="comments-heading" hidden>
+        <h2 id="comments-heading">Comments</h2>
+        <p class="status" id="comments-status"></p>
+        <ol class="comment-list" id="comments"></ol>
+      </section>
+    </main>
+  </body>
+</html>

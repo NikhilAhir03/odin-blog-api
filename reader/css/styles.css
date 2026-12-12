@@ -1,0 +1,285 @@
+:root {
+  --ink: #1f2933;
+  --muted: #5b6672;
+  --accent: #b4432c;
+  --accent-dark: #8c3221;
+  --paper: #fdfbf7;
+  --line: #e6e0d6;
+  --error: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--accent-dark);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* ===== Header and footer ===== */
+.site-header,
+main,
+.site-footer {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.site-header {
+  padding-top: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-title {
+  color: var(--ink);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.tagline {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+main {
+  flex: 1;
+  padding-top: 32px;
+  padding-bottom: 56px;
+}
+
+.site-footer {
+  padding-top: 20px;
+  padding-bottom: 32px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ===== Shared pieces ===== */
+.status {
+  color: var(--muted);
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+}
+
+.meta > * + *::before {
+  content: "\00b7";
+  margin: 0 8px;
+}
+
+.button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: #fff;
+  font: 600 1rem system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--accent-dark);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ===== Post list ===== */
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-card {
+  padding: 8px 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-card + .post-card {
+  padding-top: 28px;
+}
+
+.post-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+.post-card h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post-card h2 a:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
+.excerpt {
+  margin: 0;
+}
+
+/* ===== A single post ===== */
+.back {
+  margin: 0 0 24px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+
+.post h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 6vw, 2.6rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.post-body p {
+  margin: 0 0 1.2em;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* ===== Comments ===== */
+.comments {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 2px solid var(--line);
+}
+
+.comments h2 {
+  margin: 0 0 16px;
+  font-size: 1.4rem;
+}
+
+.comment-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comment {
+  margin-bottom: 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.comment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 4px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+}
+
+.comment-meta time {
+  color: var(--muted);
+}
+
+.comment-body {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.comment-form {
+  margin-top: 28px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1rem;
+}
+
+.comment-form h3 {
+  margin: 0 0 12px;
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+}
+
+.comment-form label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.comment-form input,
+.comment-form textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid #b8b0a3;
+  border-radius: 6px;
+  background-color: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.form-errors {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border: 1px solid #fecdca;
+  border-radius: 6px;
+  background-color: #fef3f2;
+  color: var(--error);
+}
+
+.form-errors ul {
+  margin: 0;
+  padding-left: 18px;
+}
